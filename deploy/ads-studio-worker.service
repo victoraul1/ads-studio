@@ -1,0 +1,27 @@
+[Unit]
+Description=Victor Galindo Ads isolated queue worker
+After=network.target ads-studio-php.service
+[Service]
+User=ads-studio
+Group=ads-studio
+WorkingDirectory=/var/www/ads-studio/current
+ExecStart=/usr/bin/php8.4 artisan queue:work database --queue=ads-studio --sleep=3 --tries=3 --timeout=1200 --max-jobs=50 --max-time=3600 --memory=160
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=1260
+UMask=0007
+Environment=PYTHONDONTWRITEBYTECODE=1
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/ads-studio/shared /var/www/ads-studio/current/bootstrap/cache
+InaccessiblePaths=-/var/www/story-studio-vrg -/var/www/norm-projects -/var/www/investing -/var/www/studio -/var/www/vrg-visual -/srv
+NoNewPrivileges=true
+MemoryMax=512M
+CPUQuota=35%
+CPUWeight=10
+Nice=10
+TasksMax=64
+[Install]
+WantedBy=multi-user.target

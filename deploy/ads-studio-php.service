@@ -1,0 +1,24 @@
+[Unit]
+Description=Victor Galindo Ads isolated PHP runtime
+After=network.target
+[Service]
+Type=simple
+ExecStart=/usr/sbin/php-fpm8.4 --nodaemonize --fpm-config /etc/ads-studio/php-fpm.conf
+ExecReload=/bin/kill -USR2 $MAINPID
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=ads-studio
+RuntimeDirectoryMode=0755
+UMask=0027
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/ads-studio/shared /var/www/ads-studio/current/bootstrap/cache /run/ads-studio /var/log/ads-studio
+InaccessiblePaths=-/var/www/story-studio-vrg -/var/www/norm-projects -/var/www/investing -/var/www/studio -/var/www/vrg-visual -/srv
+NoNewPrivileges=true
+MemoryMax=384M
+CPUQuota=60%
+CPUWeight=25
+TasksMax=32
+[Install]
+WantedBy=multi-user.target
